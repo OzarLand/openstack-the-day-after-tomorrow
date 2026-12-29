@@ -28,6 +28,10 @@ SITE = "https://book.ozarland.com/"
 BOOK = "OpenStack, the Day After Tomorrow"
 SUBTITLE = "Operating Mission-Critical OpenStack Platforms"
 
+# The path of OzarLand. The book is one of the subjects of its last stage. The bar and site/assets/bar.css are the
+# same on the five sites; the original is site/assets/bar.css of OzarLand/ozarland.
+STAGES = ("Understand", "Use", "Deploy", "Operate", "Repair", "Advanced")
+
 BOX_CLASSES = {"Technical note": "box-tech", "Principle": "box-principle", "From the field": "box-field"}
 
 def page_url(md_path):
@@ -138,6 +142,7 @@ def head(title, description, url, extra="", home=False):
 <link rel="icon" href="{asset}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{asset}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset}book.css">
+<link rel="stylesheet" href="{asset}bar.css">
 <meta property="og:site_name" content="OzarLand">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
@@ -148,14 +153,30 @@ def head(title, description, url, extra="", home=False):
 """
 
 
+def bar(url):
+    links = "".join(
+        f'<a href="https://ozarland.com/{name.lower()}/"' + (' aria-current="true">' if name == STAGES[-1] else ">") +
+        f"<span>{number}</span>{name}</a>"
+        for number, name in enumerate(STAGES, 1)
+    )
+    return f"""<header class="ozb">
+<div class="ozb__row">
+<a class="ozb__brand" href="https://ozarland.com/"><img src="{rel(url, 'assets/favicon.svg')}" alt="" width="30" height="30">OzarLand</a>
+<nav class="ozb__stages" aria-label="Stages of the path">{links}</nav>
+<div class="ozb__side"><a href="https://ozarland.com/search/">Search</a><a class="ozb__incident" href="https://ozarland.com/incident/">Incident</a></div>
+</div>
+<details class="ozb__pick"><summary>Stage {len(STAGES)} of {len(STAGES)}: {STAGES[-1]}</summary><nav aria-label="All the stages">{links}</nav></details>
+</header>
+"""
+
+
 def topbar(url):
     return f"""<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
+{bar(url)}<header class="top">
   <div class="wrap">
-    <a class="brand" href="{rel(url, '')}"><img src="{rel(url, 'assets/favicon.svg')}" alt="" width="30" height="30">{BOOK}</a>
+    <a class="brand" href="{rel(url, '')}">{BOOK}</a>
     <nav aria-label="Main">
       <a href="{rel(url, '')}#contents">Contents</a>
-      <a href="https://ozarland.com/">OzarLand</a>
       <a href="{REPO}">GitHub</a>
     </nav>
   </div>
