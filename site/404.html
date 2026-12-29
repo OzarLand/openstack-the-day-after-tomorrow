@@ -7,11 +7,12 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <style>
-  :root { color-scheme: light dark; --canvas: #fbf4e4; --text: #152a50; --link: #0f62a6; }
-  @media (prefers-color-scheme: dark) { :root { --canvas: #11151a; --text: #f3e3c3; --link: #74b7ee; } }
-  body { margin: 0; background: var(--canvas); color: var(--text); font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 36rem; margin: 4rem auto; padding: 0 1rem; }
-  a { color: var(--link); }
+  @font-face { font-family: Archivo; src: url("/assets/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #04101e; color: #e6f3fc; font: 1.0625rem/1.6 Archivo, system-ui, sans-serif; }
+  main { max-width: 36rem; margin: 4rem auto; padding: 0 1.5rem; }
+  h1 { font-weight: 600; font-stretch: 112%; }
+  a { color: #7fdcff; }
 </style>
 </head>
 <body>
@@ -19,7 +20,7 @@
   <h1>Page not found</h1>
   <p>This address does not match a page of book.ozarland.com. It may have moved, or the link may be out of date.</p>
   <p><a href="/">The book</a> ·
-  <a href="/#route">The route</a> ·
+  <a href="/#contents">Contents</a> ·
   <a href="https://ozarland.com/">OzarLand</a></p>
 </main>
 </body>
