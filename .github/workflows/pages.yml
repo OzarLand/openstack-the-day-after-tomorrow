@@ -1,10 +1,9 @@
 name: pages
 
-# Builds and publishes https://book.ozarland.com/: the book told as LUMO's crossing
-# of the archipelago of control. tools/site/build.py converts chapters/ and
-# appendices/ with pandoc, word for word, frames each page with the story of
-# story/story.json and the assets of site/, and checks that the published text
-# equals the book and that every link resolves. Pull requests build and check;
+# Builds and publishes https://book.ozarland.com/: the text of the book.
+# tools/site/build.py converts chapters/ and appendices/ with pandoc, word for
+# word, with the contents and the assets of site/, and checks that the published
+# text equals the book and that every link resolves. Pull requests build and check;
 # main also deploys. The custom domain is set in Settings, Pages (GitHub Pages
 # ignores a CNAME file when a workflow deploys).
 
@@ -16,7 +15,6 @@ on:
       - "appendices/**"
       - "assets/**"
       - "site/**"
-      - "story/**"
       - "tools/site/**"
       - ".github/workflows/pages.yml"
   pull_request:

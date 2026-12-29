@@ -1,0 +1,191 @@
+{
+  "parts": {
+    "start": "Before you start",
+    "I": "Part I — Understanding the Problem",
+    "II": "Part II — Assessing Control",
+    "III": "Part III — Operating with Control",
+    "IV": "Part IV — The Organization Behind the Platform",
+    "V": "Part V — Evolving Without Losing Control",
+    "VI": "Part VI — Decisions from the Field",
+    "end": "Conclusion",
+    "tools": "Appendices"
+  },
+  "pages": [
+    {
+      "file": "chapters/00-front-matter.md",
+      "title": "Copyright and licence",
+      "part": "start",
+      "summary": "Copyright, licence and the terms under which you may reuse the book."
+    },
+    {
+      "file": "chapters/00-how-to-read-this-book.md",
+      "part": "start",
+      "summary": "The four kinds of statement in the text, and three reading paths: production engineer, newcomer, manager."
+    },
+    {
+      "file": "chapters/00-introduction.md",
+      "part": "start",
+      "summary": "Why the responsibility for a platform begins when its deployment ends, and what this book does not cover."
+    },
+    {
+      "file": "chapters/01-openstack-doesnt-end-at-deployment.md",
+      "part": "I",
+      "chapter": 1,
+      "summary": "What changes when a project with an end date becomes a platform without one, and why a handover is a transfer of capability."
+    },
+    {
+      "file": "chapters/02-the-enemy-is-loss-of-control.md",
+      "part": "I",
+      "chapter": 2,
+      "summary": "What being in control means, beyond availability, and how control is lost without any incident."
+    },
+    {
+      "file": "chapters/03-why-good-platforms-become-difficult-to-operate.md",
+      "part": "I",
+      "chapter": 3,
+      "summary": "How sensible decisions pile up into a platform nobody fully understands, and why complexity needs a budget."
+    },
+    {
+      "file": "chapters/04-the-control-loop.md",
+      "part": "I",
+      "chapter": 4,
+      "summary": "The loop that links observing, deciding, changing and learning, and the places where it breaks under pressure."
+    },
+    {
+      "file": "chapters/05-assessing-platform-control.md",
+      "part": "II",
+      "chapter": 5,
+      "summary": "How to find out where you stand, capability by capability, on a scale from Unknown to Sustainable."
+    },
+    {
+      "file": "chapters/06-measuring-control.md",
+      "part": "II",
+      "chapter": 6,
+      "summary": "Measures that show whether the organisation has become more capable, instead of counting activity."
+    },
+    {
+      "file": "chapters/07-when-control-is-already-lost.md",
+      "part": "II",
+      "chapter": 7,
+      "summary": "What to do first on a platform you no longer control, and why restraint comes before transformation."
+    },
+    {
+      "file": "chapters/08-visibility-before-action.md",
+      "part": "III",
+      "chapter": 8,
+      "summary": "Why more data is not more visibility, and how to design it for the moment something fails."
+    },
+    {
+      "file": "chapters/09-stability-and-change.md",
+      "part": "III",
+      "chapter": 9,
+      "summary": "How to protect what works while keeping the ability to change it: trusted states, evidence and verification."
+    },
+    {
+      "file": "chapters/10-recovery-is-a-feature.md",
+      "part": "III",
+      "chapter": 10,
+      "summary": "Why a running service is not a recoverable one, and how recovery is designed, exercised and shared."
+    },
+    {
+      "file": "chapters/11-documentation-is-operational-memory.md",
+      "part": "IV",
+      "chapter": 11,
+      "summary": "Documentation that keeps the reasons, the boundaries and the decision points, not only the commands."
+    },
+    {
+      "file": "chapters/12-building-the-team-behind-the-platform.md",
+      "part": "IV",
+      "chapter": 12,
+      "summary": "Ownership, redundancy of knowledge, onboarding, and what a reorganisation does to a platform."
+    },
+    {
+      "file": "chapters/13-decision-rights.md",
+      "part": "IV",
+      "chapter": 13,
+      "summary": "Who assesses, who is accountable and who decides, settled before the incident rather than during it."
+    },
+    {
+      "file": "chapters/14-upgrades-backports-and-upstream-alignment.md",
+      "part": "V",
+      "chapter": 14,
+      "summary": "Keeping close to upstream: when to upgrade, when to backport, and what each choice commits you to."
+    },
+    {
+      "file": "chapters/15-complexity-technical-debt-and-simplification.md",
+      "part": "V",
+      "chapter": 15,
+      "summary": "How to price complexity before approving it, and how to choose which technical debt to repay."
+    },
+    {
+      "file": "chapters/16-automation-and-operational-complexity.md",
+      "part": "V",
+      "chapter": 16,
+      "summary": "When automation makes a platform safer, and when it hides complexity and spreads an error faster."
+    },
+    {
+      "file": "chapters/17-security-is-platform-work.md",
+      "part": "V",
+      "chapter": 17,
+      "summary": "Advisories, policies, credentials and exceptions seen as what they are: operations on the platform."
+    },
+    {
+      "file": "chapters/18-evolving-a-mission-critical-platform.md",
+      "part": "V",
+      "chapter": 18,
+      "summary": "How to move a platform forward one operating state at a time, with a weighted decision model."
+    },
+    {
+      "file": "chapters/19-when-the-safe-decision-is-to-stop.md",
+      "part": "VI",
+      "chapter": 19,
+      "summary": "A worked decision: an operation on the control plane that the team chose to stop."
+    },
+    {
+      "file": "chapters/20-security-capacity-and-business-criticality.md",
+      "part": "VI",
+      "chapter": 20,
+      "summary": "A worked decision: mandatory patching of compute hosts, against capacity and business criticality."
+    },
+    {
+      "file": "chapters/21-conclusion-keeping-openstack-under-control.md",
+      "part": "end",
+      "summary": "What Day 2 really builds, and the one question to keep asking about your platform."
+    },
+    {
+      "file": "appendices/appendix-a-the-control-decision-framework.md",
+      "part": "tools",
+      "summary": "The structure of a significant decision: gates, options, and a weighted scoring model."
+    },
+    {
+      "file": "appendices/appendix-b-the-control-assessment-worksheet.md",
+      "part": "tools",
+      "summary": "The questions to answer, with evidence, for each critical capability."
+    },
+    {
+      "file": "appendices/appendix-c-a-minimum-change-decision-record.md",
+      "part": "tools",
+      "summary": "The least a high-impact change should leave behind for the next engineer."
+    },
+    {
+      "file": "appendices/appendix-d-control-review-questions.md",
+      "part": "tools",
+      "summary": "A short set of questions for a periodic review of control."
+    },
+    {
+      "file": "appendices/appendix-e-operating-principles-at-a-glance.md",
+      "part": "tools",
+      "summary": "The principles of the book on one page."
+    },
+    {
+      "file": "appendices/appendix-f-glossary.md",
+      "part": "tools",
+      "summary": "The terms of the book and what they mean in it."
+    },
+    {
+      "file": "appendices/references-and-further-reading.md",
+      "part": "tools",
+      "summary": "The primary documentation behind the technical notes."
+    }
+  ]
+}
