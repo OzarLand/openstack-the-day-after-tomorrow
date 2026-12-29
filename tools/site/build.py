@@ -392,6 +392,38 @@ def build_home(story, pages, out_dir):
     (out_dir / "index.html").write_text(doc, encoding="utf-8")
 
 
+def write_engine_files(story, pages, out_dir):
+    """What search engines and assistants read: robots.txt, sitemap.xml and llms.txt."""
+    (out_dir / "robots.txt").write_text(
+        "# The book is open content (Apache-2.0): search engines, AI search and answer\n"
+        "# engines, and AI training crawlers are all welcome.\n\n"
+        f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+
+    urls = [""] + [page_url(page["file"]) for page in pages]
+    (out_dir / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{SITE}{url}</loc></url>\n" for url in urls) + "</urlset>\n", encoding="utf-8")
+
+    raw = REPO.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/main/"
+    lines = [
+        f"# {BOOK}", "",
+        f"> {SUBTITLE}, by Soufian Zaouam. A free, Apache-2.0 book about the years after an OpenStack platform is",
+        "> deployed: keeping it stable, observable, upgradable, secure and understandable by the people who operate it.", "",
+        "Each page holds a chapter as written, framed by a short story. The Markdown link gives the text of the chapter alone.",
+        "It is a part of OzarLand: https://ozarland.com/llms.txt",
+    ]
+    section = None
+    for page in pages:
+        part = page.get("part") or "prelude"
+        if part != section:
+            section = part
+            lines += ["", f"## {'Before the crossing' if part == 'prelude' else story['parts'][part]['title']}", ""]
+        title = re.search(r"^# (.+)$", (ROOT / page["file"]).read_text(encoding="utf-8"), re.M)
+        name = title.group(1).strip() if title else page["place"]
+        lines.append(f"- [{name}]({SITE}{page_url(page['file'])}) ([Markdown]({raw}{page['file']}))")
+    (out_dir / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def check_links(out_dir):
     errors = []
     for page in out_dir.rglob("*.html"):
@@ -434,6 +466,7 @@ def main():
     for index, page in enumerate(pages):
         build_page(story, page, index, pages, known, out_dir)
     build_home(story, pages, out_dir)
+    write_engine_files(story, pages, out_dir)
 
     errors = check_links(out_dir)
     if errors:
