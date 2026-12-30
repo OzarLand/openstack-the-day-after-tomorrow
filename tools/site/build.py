@@ -161,7 +161,7 @@ def bar(url):
     )
     return f"""<header class="ozb">
 <div class="ozb__row">
-<a class="ozb__brand" href="https://ozarland.com/"><img src="{rel(url, 'assets/favicon.svg')}" alt="" width="30" height="30">OzarLand</a>
+<a class="ozb__brand" href="https://ozarland.com/"><img src="{rel(url, 'assets/ozarland-logo.svg')}" alt="OzarLand" width="154" height="44"></a>
 <nav class="ozb__stages" aria-label="Stages of the path">{links}</nav>
 <div class="ozb__side"><a href="https://ozarland.com/search/">Search</a><a class="ozb__incident" href="https://ozarland.com/incident/">Incident</a></div>
 </div>
