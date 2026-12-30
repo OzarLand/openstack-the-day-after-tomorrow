@@ -163,9 +163,9 @@ def bar(url):
 <div class="ozb__row">
 <a class="ozb__brand" href="https://ozarland.com/"><img src="{rel(url, 'assets/ozarland-logo.svg')}" alt="OzarLand" width="154" height="44"></a>
 <nav class="ozb__stages" aria-label="Stages of the path">{links}</nav>
-<div class="ozb__side"><a href="https://ozarland.com/search/">Search</a><a class="ozb__incident" href="https://ozarland.com/incident/">Incident</a></div>
+<div class="ozb__side"><a class="ozb__ask" href="https://ozarland.com/questions/">Questions</a><a href="https://ozarland.com/search/">Search</a><a class="ozb__incident" href="https://ozarland.com/incident/">Incident</a></div>
 </div>
-<details class="ozb__pick"><summary>Stage {len(STAGES)} of {len(STAGES)}: {STAGES[-1]}</summary><nav aria-label="All the stages">{links}</nav></details>
+<details class="ozb__pick"><summary>Stage {len(STAGES)} of {len(STAGES)}: {STAGES[-1]}</summary><nav aria-label="All the stages">{links}<a class="ozb__more" href="https://ozarland.com/questions/">Questions and discussions</a></nav></details>
 </header>
 """
 
